@@ -27,6 +27,8 @@ Use clang build uefi firmware with Ovmf default serial port, and save serial log
 
 * To toggle between QEMU monitor prompt and the serial console, use Ctrl+a, followed by typing ‘c’. To terminate QEMU, while at monitor prompt, (qemu), type ‘quit’. https://kashyapc.wordpress.com/2016/02/11/qemu-command-line-behavior-of-serial-stdio-vs-serial-monstdio/
 
+This is a useful link for how to enable qemu SD card with option: https://lists.gnu.org/archive/html/qemu-devel/2018-05/msg06581.html
+
 ### Working notes:
 * 20190316
 Add the Sd and MMC drivers in the OVMF:
@@ -91,3 +93,5 @@ If use the ubuntu default qemu, the SdMmcPciHcDxe driver fails to start in the b
       jshi19@ub2-uefi-b01:~/wksp_efi/edk2-fork$ qemu-system-x86_64 --version
       QEMU emulator version 2.11.1(Debian 1:2.11+dfsg-1ubuntu7.10)
       Copyright (c) 2003-2017 Fabrice Bellard and the QEMU Project developers
+
+
