@@ -54,6 +54,37 @@ Then build and boot:
       jshi19@ub2-uefi-b01:~/wksp_efi/edk2-fork$ sudo /home/jshi19/qemu/qemubuild/x86_64-softmmu/qemu-system-x86_64 -m 5120 -smp 1 -pflash ~/wksp_efi/edk2-fork/Build/Ovmf3264/DEBUG_CLANG38/FV/OVMF.fd -global e1000.romfile="" -machine q35 -serial mon:stdio -display none --net none
       jshi19@ub2-uefi-b01:~/wksp_efi/edk2-fork$ sudo /home/jshi19/qemu/qemubuild/x86_64-softmmu/qemu-system-x86_64 -m 5120 -smp 1 -pflash ~/wksp_efi/edk2-fork/Build/Ovmf3264/DEBUG_CLANG38/FV/OVMF.fd -global e1000.romfile="" -machine q35 -serial mon:stdio -display none --net none -drive if=none,id=mydrive,file=/home/jshi19/wksp_efi/edk2/Build/rootfs/sd.img -device sdhci-pci,id=sdhci0 -device sd-card,id=sdcard0,drive=mydrive
 
-The SdMmcPciHcDxe driver fail to start in the boot with below error message. Need to ask the driver owner whether it support the Qemu sdhci model.
+The SdMmcPciHcDxe driver fails to start in the boot with below error message. Need to ask the driver owner whether it support the Qemu sdhci model.
 
+      ... ...
+      Slot[0] Base Clock Frequency: 52MHz
+      BaseClkFreq 52MHz Divisor 65 ClockFreq 400Khz
       SdCardIdentification: Executing SdCardAllSendCid fails with Device Error
+      InstallProtocolInterface: 716EF0D9-FF83-4F69-81E9-518BD39A8E70 7F25ED30
+      SdMmcPciHcDriverBindingStart: Success End on 7F288C98
+      InstallProtocolInterface: 430AC2F7-EEC6-4093-94F7-9F825A7C1C40 7F25EC18
+      InstallProtocolInterface: 2145F72F-E6F1-4440-A828-59DC9AAB5F89 7F259018
+      ... ...
+      jshi19@ub2-uefi-b01:~/wksp_efi/edk2-fork$ /home/jshi19/qemu/qemubuild/x86_64-softmmu/qemu-system-x86_64 --version
+      QEMU emulator version 3.1.50 (v3.1.0-3158-g58f6196b1a-dirty)
+      Copyright (c) 2003-2019 Fabrice Bellard and the QEMU Project developers
+
+
+If use the ubuntu default qemu, the SdMmcPciHcDxe driver fails to start in the boot with a new error message.
+
+      sudo qemu-system-x86_64 -m 5120 -smp 1 -pflash ~/wksp_efi/edk2-fork/Build/Ovmf3264/DEBUG_CLANG38/FV/OVMF.fd -global e1000.romfile="" -machine q35 -serial mon:stdio -display none --net none -drive if=none,id=mydrive,file=/home/jshi19/wksp_efi/edk2/Build/rootfs/sd.img -device sdhci-pci,id=sdhci0 -device sd-card,id=sdcard0,drive=mydrive
+      ... ...
+      Slot[0] Base Clock Frequency: 52MHz
+      BaseClkFreq 52MHz Divisor 65 ClockFreq 400Khz
+      SdCardIdentification: Found a SD device at slot [0]
+      SdCardSetBusMode: Switch to AccessMode 1 ClockFreq 50 BusWidth 4 fails! The Switch response is 0x0
+      InstallProtocolInterface: 716EF0D9-FF83-4F69-81E9-518BD39A8E70 7F25ED30
+      SdMmcPciHcDriverBindingStart: Success End on 7F288C98
+      InstallProtocolInterface: 430AC2F7-EEC6-4093-94F7-9F825A7C1C40 7F25EC18
+      DiscoverUserArea(): Assign new Rca = 0x0 fails with Device Error
+      InstallProtocolInterface: 2145F72F-E6F1-4440-A828-59DC9AAB5F89 7F259018
+      ... ...
+
+      jshi19@ub2-uefi-b01:~/wksp_efi/edk2-fork$ qemu-system-x86_64 --version
+      QEMU emulator version 2.11.1(Debian 1:2.11+dfsg-1ubuntu7.10)
+      Copyright (c) 2003-2017 Fabrice Bellard and the QEMU Project developers
