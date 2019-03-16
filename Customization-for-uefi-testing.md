@@ -17,7 +17,7 @@ Use release qemu boot uefi firmware:
 Use clang build uefi firmware with Ovmf default serial port, and save serial log as serial.log file:
 
     jshi19@ub2-uefi-b01:~/wksp_efi/edk2$ build -p OvmfPkg/OvmfPkgIa32X64.dsc -t CLANG38 -a IA32 -a X64 -b NOOPT
-    jshi19@ub2-uefi-b01:~/wksp_efi/edk2$ sudo /home/jshi19/qemu/qemubuild/x86_64-softmmu/qemu-system-x86_64 -bios Build/Ovmf3264/DEBUG_CLANG38/FV/OVMF.fd -debugcon file:serial.log -global isa-debugcon.iobase=0x402  -m 512 -serial mon:stdio -display none --net none
+    jshi19@ub2-uefi-b01:~/wksp_efi/edk2$ sudo /home/jshi19/qemu/qemubuild/x86_64-softmmu/qemu-system-x86_64 -bios Build/Ovmf3264/NOOPT_CLANG38/FV/OVMF.fd -debugcon file:serial.log -global isa-debugcon.iobase=0x402  -m 512 -serial mon:stdio -display none --net none
  
 (for OVMF serial debug  port configure: see OvmfPkg\README)
 
