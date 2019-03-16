@@ -1,3 +1,5 @@
+### Useful info:
+
 Build the Qemu:
 
     cd ~/qemu/qemubuild/
@@ -22,3 +24,10 @@ Use clang build uefi firmware with Ovmf default serial port, and save serial log
 (for OVMF serial debug  port configure: see OvmfPkg\README)
 
 * To toggle between QEMU monitor prompt and the serial console, use Ctrl+a, followed by typing ‘c’. To terminate QEMU, while at monitor prompt, (qemu), type ‘quit’. https://kashyapc.wordpress.com/2016/02/11/qemu-command-line-behavior-of-serial-stdio-vs-serial-monstdio/
+
+### Working notes:
+* 20190316
+
+      jshi19@ub2-uefi-b01:~/wksp_efi/edk2-fork$ build -p OvmfPkg/OvmfPkgIa32X64.dsc -t CLANG38 -a IA32 -a X64 -b DEBUG -DDEBUG_ON_SERIAL_PORT
+      jshi19@ub2-uefi-b01:~/wksp_efi/edk2-fork$ sudo /home/jshi19/qemu/qemubuild/x86_64-softmmu/qemu-system-x86_64 -m 5120 -smp 1 -bios ~/wksp_efi/edk2-fork/Build/Ovmf3264/DEBUG_CLANG38/FV/OVMF.fd -global e1000.romfile="" -machine q35 -serial mon:stdio -display none --net none
+
