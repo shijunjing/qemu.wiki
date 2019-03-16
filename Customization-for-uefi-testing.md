@@ -27,6 +27,28 @@ Use clang build uefi firmware with Ovmf default serial port, and save serial log
 
 ### Working notes:
 * 20190316
+Add the Sd and MMC drivers in the OVMF:
+
+      diff --git a/OvmfPkg/OvmfPkgIa32X64.dsc b/OvmfPkg/OvmfPkgIa32X64.dsc
+      @@ -947,3 +947,7 @@
+             NULL|SecurityPkg/Library/HashInstanceLibSha512/HashInstanceLibSha512.inf
+         }
+       !endif
+      +
+      +  MdeModulePkg/Bus/Pci/SdMmcPciHcDxe/SdMmcPciHcDxe.inf
+      +  MdeModulePkg/Bus/Sd/SdDxe/SdDxe.inf
+      +  MdeModulePkg/Bus/Sd/EmmcDxe/EmmcDxe.inf
+      diff --git a/OvmfPkg/OvmfPkgIa32X64.fdf b/OvmfPkg/OvmfPkgIa32X64.fdf
+      @@ -393,6 +393,10 @@ INF  SecurityPkg/Tcg/Tcg2Config/Tcg2ConfigDxe.inf
+       !endif
+       !endif
+
+      +INF  MdeModulePkg/Bus/Pci/SdMmcPciHcDxe/SdMmcPciHcDxe.inf
+      +INF  MdeModulePkg/Bus/Sd/SdDxe/SdDxe.inf
+      +INF  MdeModulePkg/Bus/Sd/EmmcDxe/EmmcDxe.inf
+      +
+
+Then build and boot:
 
       jshi19@ub2-uefi-b01:~/wksp_efi/edk2-fork$ build -p OvmfPkg/OvmfPkgIa32X64.dsc -t CLANG38 -a IA32 -a X64 -b DEBUG -DDEBUG_ON_SERIAL_PORT
       jshi19@ub2-uefi-b01:~/wksp_efi/edk2-fork$ sudo /home/jshi19/qemu/qemubuild/x86_64-softmmu/qemu-system-x86_64 -m 5120 -smp 1 -pflash ~/wksp_efi/edk2-fork/Build/Ovmf3264/DEBUG_CLANG38/FV/OVMF.fd -global e1000.romfile="" -machine q35 -serial mon:stdio -display none --net none
