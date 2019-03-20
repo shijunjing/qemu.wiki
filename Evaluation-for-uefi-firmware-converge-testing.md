@@ -100,6 +100,8 @@ If use the ubuntu default qemu, the SdMmcPciHcDxe driver fails to start in the b
 Investigate the IDE/ATA Bus BlockIO driver: edk2\MdeModulePkg\Bus\Ata\AtaBusDxe\AtaBusDxe.inf.
 consume: gEfiAtaPassThruProtocolGuid AtaPassThru->PassThru ()
 
+BlockIO AtaBlockIoReadBlocksEx() -> BlockIoReadWrite() -> AccessAtaDevice() -> TransferAtaDevice() -> AtaDevicePassThru() -> AtaPassThru->PassThru ()
+
 only EFI encoding structure:
 
       typedef struct {
