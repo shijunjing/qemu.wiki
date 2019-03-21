@@ -175,3 +175,9 @@ only EFI encoding structure:
                           Event
                           );
 
+* 20190321
+
+Investigate edk2\MdeModulePkg\Bus\Ata\AtaAtapiPassThru\AtaAtapiPassThru.inf
+
+AtaPassThruPassThru() --> AtaPassThruPassThruExecute() --> AtaNonDataCommandIn()/AhciNonDataTransfer() | AtaPioDataInOut()/AhciPioTransfer() | AtaUdmaInOut()/AhciDmaTransfer()
+
