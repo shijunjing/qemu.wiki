@@ -181,3 +181,8 @@ Investigate edk2\MdeModulePkg\Bus\Ata\AtaAtapiPassThru\AtaAtapiPassThru.inf
 
 AtaPassThruPassThru() --> AtaPassThruPassThruExecute() --> AtaNonDataCommandIn()/AhciNonDataTransfer() | AtaPioDataInOut()/AhciPioTransfer() | AtaUdmaInOut()/AhciDmaTransfer()
 
+* 20190322
+
+Be working on enabling the converge approach in Simics as well. Run SCT in Simics X58 viper platform:
+
+https://soco.intel.com/blogs/jshi19sBlog/2019/03/23/enable-the-device-converge-testing-approach-in-simics 
