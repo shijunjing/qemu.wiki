@@ -11,17 +11,18 @@ Build the Qemu:
 
 Build the uefi q35/Ovmf platform and run into uefi shell:
 
-    jshi19@ub2-uefi-b01:~/wksp_efi/edk2$ build -p OvmfPkg/OvmfPkgIa32X64.dsc -t GCC5 -a IA32 -a X64 -b NOOPT -n 5 -DDEBUG_ON_SERIAL_PORT
-    jshi19@ub2-uefi-b01:~/wksp_efi/edk2$ sudo /home/jshi19/qemu/qemubuild/x86_64-softmmu/qemu-system-x86_64 -m 5120 -smp 1 -bios ~/wksp_efi/edk2/Build/Ovmf3264/NOOPT_GCC5/FV/OVMF.fd -global e1000.romfile="" -machine q35 -serial mon:stdio -display none
+    jshi19@ub2-uefi-b01:~/wksp_efi/edk2-fork$ checkout converge
+    jshi19@ub2-uefi-b01:~/wksp_efi/edk2-fork$ build -p OvmfPkg/OvmfPkgIa32X64.dsc -t GCC5 -a IA32 -a X64 -b NOOPT -n 5 -DDEBUG_ON_SERIAL_PORT
+    jshi19@ub2-uefi-b01:~/wksp_efi/edk2-fork$ sudo /home/jshi19/qemu/qemubuild/x86_64-softmmu/qemu-system-x86_64 -m 5120 -smp 1 -bios ~/wksp_efi/edk2/Build/Ovmf3264/NOOPT_GCC5/FV/OVMF.fd -global e1000.romfile="" -machine q35 -serial mon:stdio -display none
 
 Use release qemu boot uefi firmware:
 
-    jshi19@ub2-uefi-b01:~/wksp_efi/edk2$ qemu-system-x86_64 -m 5120 -smp 1 -bios ~/wksp_efi/edk2/Build/Ovmf3264/NOOPT_GCC5/FV/OVMF.fd -global e1000.romfile="" -machine q35 -serial mon:stdio -display none -hda fat:/home/jshi19/wksp_efi/edk2/Build/rootfs/
+    jshi19@ub2-uefi-b01:~/wksp_efi/edk2-fork$ qemu-system-x86_64 -m 5120 -smp 1 -bios ~/wksp_efi/edk2/Build/Ovmf3264/NOOPT_GCC5/FV/OVMF.fd -global e1000.romfile="" -machine q35 -serial mon:stdio -display none -hda fat:/home/jshi19/wksp_efi/edk2/Build/rootfs/
 
 Use clang build uefi firmware with Ovmf default serial port, and save serial log as serial.log file:
 
-    jshi19@ub2-uefi-b01:~/wksp_efi/edk2$ build -p OvmfPkg/OvmfPkgIa32X64.dsc -t CLANG38 -a IA32 -a X64 -b NOOPT
-    jshi19@ub2-uefi-b01:~/wksp_efi/edk2$ sudo /home/jshi19/qemu/qemubuild/x86_64-softmmu/qemu-system-x86_64 -bios Build/Ovmf3264/NOOPT_CLANG38/FV/OVMF.fd -debugcon file:serial.log -global isa-debugcon.iobase=0x402  -m 512 -serial mon:stdio -display none --net none
+    jshi19@ub2-uefi-b01:~/wksp_efi/edk2-fork$ build -p OvmfPkg/OvmfPkgIa32X64.dsc -t CLANG38 -a IA32 -a X64 -b NOOPT
+    jshi19@ub2-uefi-b01:~/wksp_efi/edk2-fork$ sudo /home/jshi19/qemu/qemubuild/x86_64-softmmu/qemu-system-x86_64 -bios Build/Ovmf3264/NOOPT_CLANG38/FV/OVMF.fd -debugcon file:serial.log -global isa-debugcon.iobase=0x402  -m 512 -serial mon:stdio -display none --net none
  
 (for OVMF serial debug  port configure: see OvmfPkg\README)
 
