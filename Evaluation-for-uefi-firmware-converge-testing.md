@@ -187,3 +187,8 @@ AtaPassThruPassThru() --> AtaPassThruPassThruExecute() --> AtaNonDataCommandIn()
 Be working on enabling the converge approach in Simics as well. Run SCT in Simics X58 viper platform:
 
 https://soco.intel.com/blogs/jshi19sBlog/2019/03/23/enable-the-device-converge-testing-approach-in-simics 
+
+* 20190328
+
+      jshi19@ub2-uefi-b01:~/wksp_efi/edk2-fork2$ build -p OvmfPkg/OvmfPkgIa32X64.dsc -t CLANG38 -a IA32 -a X64 -b NOOPT -DDEBUG_ON_SERIAL_PORT
+      jshi19@ub2-uefi-b01:~/wksp_efi/edk2-fork2$ sudo /home/jshi19/qemu/qemubuild/x86_64-softmmu/qemu-system-x86_64 -m 5120 -smp 1 -bios ~/wksp_efi/edk2/Build/Ovmf3264/NOOPT_CLANG38/FV/OVMF.fd -global e1000.romfile="" -machine q35 -serial mon:stdio -display none -net none
