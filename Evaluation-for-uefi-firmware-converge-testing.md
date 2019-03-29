@@ -199,6 +199,8 @@ https://soco.intel.com/blogs/jshi19sBlog/2019/03/23/enable-the-device-converge-t
       jshi19@ub2-uefi-b01:~/wksp_efi/edk2-fork2$ git rm --cached -r .
       jshi19@ub2-uefi-b01:~/wksp_efi/edk2-fork2$ git reset --hard
       jshi19@ub2-uefi-b01:~/wksp_efi/edk2-fork2$ cd CryptoPkg/Library/OpensslLib/
+      jshi19@ub2-uefi-b01:~/wksp_efi/edk2-fork2/CryptoPkg/Library/OpensslLib$ git rm --cached -r .
+      jshi19@ub2-uefi-b01:~/wksp_efi/edk2-fork2/CryptoPkg/Library/OpensslLib$ git reset --hard
       jshi19@ub2-uefi-b01:~/wksp_efi/edk2-fork2/CryptoPkg/Library/OpensslLib$ git submodule update --init --recursive
       jshi19@ub2-uefi-b01:~/wksp_efi/edk2-fork2/CryptoPkg/Library/OpensslLib$ git pull --recurse-submodules
       jshi19@ub2-uefi-b01:~/wksp_efi/edk2-fork2/CryptoPkg/Library/OpensslLib$ git submodule update --recursive
