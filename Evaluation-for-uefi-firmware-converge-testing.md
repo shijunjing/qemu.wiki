@@ -196,6 +196,8 @@ https://soco.intel.com/blogs/jshi19sBlog/2019/03/23/enable-the-device-converge-t
 
 * 20190328
 
+      jshi19@ub2-uefi-b01:~/wksp_efi/edk2-fork2$ git rm --cached -r .
+      jshi19@ub2-uefi-b01:~/wksp_efi/edk2-fork2$ git reset --hard
       jshi19@ub2-uefi-b01:~/wksp_efi/edk2-fork2$ export WORKSPACE=$(pwd)
       jshi19@ub2-uefi-b01:~/wksp_efi/edk2-fork2$ export EDK_TOOLS_PATH=$(pwd)/BaseTools
       jshi19@ub2-uefi-b01:~/wksp_efi/edk2-fork2$ export CONF_PATH=$(pwd)/Conf
