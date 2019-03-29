@@ -12,6 +12,7 @@ Build the Qemu:
 Build the uefi q35/Ovmf platform and run into uefi shell:
 
     jshi19@ub2-uefi-b01:~/wksp_efi/edk2-fork$ checkout converge
+    jshi19@ub2-uefi-b01:~/wksp_efi/edk2-fork$ export WORKSPACE=$(pwd)
     jshi19@ub2-uefi-b01:~/wksp_efi/edk2-fork$ export EDK_TOOLS_PATH=$(pwd)/BaseTools
     jshi19@ub2-uefi-b01:~/wksp_efi/edk2-fork$ export CONF_PATH=$(pwd)/Conf
     jshi19@ub2-uefi-b01:~/wksp_efi/edk2-fork$ build -p OvmfPkg/OvmfPkgIa32X64.dsc -t GCC5 -a IA32 -a X64 -b NOOPT -n 5 -DDEBUG_ON_SERIAL_PORT
@@ -23,6 +24,9 @@ Use release qemu boot uefi firmware:
 
 Use clang build uefi firmware with Ovmf default serial port, and save serial log as serial.log file:
 
+    jshi19@ub2-uefi-b01:~/wksp_efi/edk2-fork$ export WORKSPACE=$(pwd)
+    jshi19@ub2-uefi-b01:~/wksp_efi/edk2-fork$ export EDK_TOOLS_PATH=$(pwd)/BaseTools
+    jshi19@ub2-uefi-b01:~/wksp_efi/edk2-fork$ export CONF_PATH=$(pwd)/Conf
     jshi19@ub2-uefi-b01:~/wksp_efi/edk2-fork$ build -p OvmfPkg/OvmfPkgIa32X64.dsc -t CLANG38 -a IA32 -a X64 -b NOOPT
     jshi19@ub2-uefi-b01:~/wksp_efi/edk2-fork$ sudo /home/jshi19/qemu/qemubuild/x86_64-softmmu/qemu-system-x86_64 -bios Build/Ovmf3264/NOOPT_CLANG38/FV/OVMF.fd -debugcon file:serial.log -global isa-debugcon.iobase=0x402  -m 512 -serial mon:stdio -display none --net none
  
@@ -192,6 +196,7 @@ https://soco.intel.com/blogs/jshi19sBlog/2019/03/23/enable-the-device-converge-t
 
 * 20190328
 
+      jshi19@ub2-uefi-b01:~/wksp_efi/edk2-fork2$ export WORKSPACE=$(pwd)
       jshi19@ub2-uefi-b01:~/wksp_efi/edk2-fork2$ export EDK_TOOLS_PATH=$(pwd)/BaseTools
       jshi19@ub2-uefi-b01:~/wksp_efi/edk2-fork2$ export CONF_PATH=$(pwd)/Conf
       jshi19@ub2-uefi-b01:~/wksp_efi/edk2-fork2$ build -p OvmfPkg/OvmfPkgIa32X64.dsc -t CLANG38 -a IA32 -a X64 -b NOOPT -DDEBUG_ON_SERIAL_PORT
