@@ -218,3 +218,7 @@ https://soco.intel.com/blogs/jshi19sBlog/2019/03/23/enable-the-device-converge-t
       jshi19@ub2-uefi-b01:~/qemu/qemubuild$ ../qemu-fork/configure --cc=/usr/local/bin/gcc --cxx=/usr/local/bin/g++  --target-list=x86_64-softmmu,i386-softmmu,x86_64-linux-user  --prefix=../qemuinstall/ --extra-cflags=-DDEBUG_SCSI
       jshi19@ub2-uefi-b01:~/qemu/qemubuild$ make -j 4
       jshi19@ub2-uefi-b01:~/qemu/qemu-fork$ sudo /home/jshi19/qemu/qemubuild/x86_64-softmmu/qemu-system-x86_64 -m 5120 -smp 1 -bios ~/wksp_efi/edk2-fork2/Build/Ovmf3264/NOOPT_CLANG38/FV/OVMF.fd -global e1000.romfile="" -machine q35 -serial mon:stdio -display none -net none -device edu_converge
+
+* 20190331
+
+      jshi19@ub2-uefi-b01:~/qemu/qemubuild$ sudo /home/jshi19/qemu/qemubuild/x86_64-softmmu/qemu-system-x86_64 -m 5120 -smp 1 -bios ~/wksp_efi/edk2-fork2/Build/Ovmf3264/NOOPT_CLANG38/FV/OVMF.fd -global e1000.romfile="" -machine q35 -serial mon:stdio -display none -net none -device edu_converge -drive if=none,id=drive2,format=raw,file=/home/jshi19/wksp_efi/edk2/Build/rootfs/sd.img -device qemu-xhci,id=xhci -device usb-storage,drive=drive2
