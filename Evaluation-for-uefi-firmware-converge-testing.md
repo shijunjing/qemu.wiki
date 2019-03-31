@@ -221,4 +221,24 @@ https://soco.intel.com/blogs/jshi19sBlog/2019/03/23/enable-the-device-converge-t
 
 * 20190331
 
+Add Demo code in both edk2-fork2 and qemu-fork for how to change guest buffer values in host device model:
+
+       qemu-fork:  8cf06960800a745f803a50e768d9e0ee53a761aa
+       edk2-fork2: d09fd5a6098e83c258a39a80aee3c69eed0d2427
+
+Run qemu with usb-storage and edu_converge devices:
+
       jshi19@ub2-uefi-b01:~/qemu/qemubuild$ sudo /home/jshi19/qemu/qemubuild/x86_64-softmmu/qemu-system-x86_64 -m 5120 -smp 1 -bios ~/wksp_efi/edk2-fork2/Build/Ovmf3264/NOOPT_CLANG38/FV/OVMF.fd -global e1000.romfile="" -machine q35 -serial mon:stdio -display none -net none -device edu_converge -drive if=none,id=drive2,format=raw,file=/home/jshi19/wksp_efi/edk2/Build/rootfs/sd.img -device qemu-xhci,id=xhci -device usb-storage,drive=drive2
+
+Then check the serial output:
+
+      ... ...
+      read offset 0x100, and val = 1
+      Read Num_usb_storage_dev= 1
+      Before write offset 0x100, Buffer[0]= 0xFFFFFFFF
+      Before write offset 0x100, Buffer buffer address = 0x7FE4F380
+      GuestOutputBufferAddress = 7fe4f380
+      After write offset 0x100, Buffer[0]= 0x12345678
+      ... ...
+
+
