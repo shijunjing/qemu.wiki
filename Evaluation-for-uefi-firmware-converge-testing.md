@@ -18,8 +18,8 @@
 ```
 硬件融合在测试这个SCSI硬盘IP的时候，会尝试interface adaption:即将Usb接口IP换成sata、serial或别的接口IP,但保证SCSI硬盘IP的固件依然可以正常工作。
 现在主要的问题是，目前固件中的设备驱动和硬件模型并不是以IP的粒度来模块化，而是以完整设备的粒度来设计模块，即U盘的驱动模块和硬件模型模块都是包含UsbIO IP + SCSI硬盘IP，这两个IP的代码耦合的比较紧密，难以解耦来和别的IO IP做interface adaption。
-
-Build the Qemu:
+另一个middle-end硬件模型的例子是RcSim中的MRC，其Interface IP对应的例子是RcSim中的ProxyIO。
+### Build the Qemu:
 
     https://github.com/shijunjing/qemu.git
     git checkout edk2-fuzz
