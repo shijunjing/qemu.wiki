@@ -5,7 +5,7 @@
 * 答: 硬件融合的作用主要在于通过I/O数据流嫁接的方式来构造新的硬件配置，并用数据流的强制连接来模拟了多个设备访问执行中可能的任务调度。这种构造是基于固件函数细粒度的嫁接和调度，相比于传统只能基于设备整体连接、整体进程切换的方法可以更全面、细致地测试固件。这里数据流嫁接的Insight是，固件和硬件中对于I/O数据流的操作往往相对独立，并且这些数据流操作在固件-硬件之间有对应性 (IO encoding/decoding) ，这些操作可以比较容易的组合、连接在一起。
 
 2. 如何具体、直观的理解一个middle-end硬件模型的例子？
-* 答：被测试的固件和硬件模型的关系是这样的：固件 <--> Interface adaption <--> middle-end IP模型。
+* 答：被测试的固件和硬件模型的关系是这样的：IP固件 <--> Interface adaption <--> middle-end IP模型。
 硬件融合的方法主要针对真实的硬件IP测试，但可以用Qemu模拟器的硬件模型来展示一个具体被测IP的例子。比如，在Qemu\qemu\hw\usb\dev-storage.c 中usb_msd_storage_realize()是实例化U盘硬件IP的函数，其中有如下代码来在U盘中创建硬盘IP。可以看出Qemu的U盘实际上就是通过给一个SCSI硬盘IP套上Usb IO的接口IP来实现的。这里middle-end IP模型就是SCSI硬盘IP，而Usb IO IP是接口。
 ```
     scsi_bus_new(&s->bus, sizeof(s->bus), DEVICE(dev),
