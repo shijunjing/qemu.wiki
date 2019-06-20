@@ -1,4 +1,6 @@
 ### Useful info:
+https://edk2-docs.gitbooks.io/security-advisory/
+
 ### QA
 
 1. 相比于传统设备组合测试，硬件融合方法有什么不同和优点？
