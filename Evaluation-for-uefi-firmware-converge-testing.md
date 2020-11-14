@@ -1,3 +1,6 @@
+### Thoughts
+* 类似于安全动态分析中的Forced Execution，IP核测试是否也可以Forced Transfer或者Forced Configuration? 大致思路就是：IP核可以看作是一个状态机，这个状态机的状态太多了，状态的变换序列也太长了，所以在系统固件中测试IP核的功能很麻烦，需要构建漫长而严格的状态变换。我们是否可以强制IP核的状态变换，直接跳转到重点关注的子状态集合？
+
 ### Useful info:
 https://edk2-docs.gitbooks.io/security-advisory/
 
